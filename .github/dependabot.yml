@@ -1,0 +1,24 @@
+# Dependabot: atualizações semanais de versão (segunda, 06:00 de Brasília).
+# - Minor e patch saem agrupados num PR por ecossistema; major vem em PR próprio, para revisão.
+# - cooldown de 7 dias: versão recém-publicada espera uma semana antes do PR (proteção contra pacote
+#   comprometido). Correções de segurança ignoram o cooldown e chegam assim que publicadas.
+# - Alertas e security updates são ligados nas configurações do repositório, não aqui.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Sao_Paulo"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      github_actions:
+        patterns: ["*"]
